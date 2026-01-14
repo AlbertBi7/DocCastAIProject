@@ -1,0 +1,5 @@
+streamlit
+pdfplumber
+python-docx
+pyttsx3
+google-generativeai
