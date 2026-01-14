@@ -1,5 +1,7 @@
 import sys
 from pathlib import Path
+import logging
+
 
 # Ensure project root is on sys.path so `services` can be imported when Streamlit
 # executes the app from outside the project directory.
@@ -8,9 +10,11 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.append(str(PROJECT_ROOT))
 
 from services.llm_client import LLMClient
+llm = LLMClient()
 
 def summarize_text(text: str) -> str:
-    llm = LLMClient()
+    
+    logging.info(f"Summarizing document ({len(text)} chars)")
 
     prompt = f"""
 Summarize the following document clearly and concisely.

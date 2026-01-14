@@ -1,24 +1,26 @@
+# services/llm_client.py
 import os
+from groq import Groq
 import logging
-from google import genai
 
 logging.basicConfig(level=logging.INFO)
 
 class LLMClient:
     def __init__(self):
-        api_key = os.getenv("GOOGLE_API_KEY")
-        if not api_key:
-            raise ValueError("GOOGLE_API_KEY not found in environment")
+        self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+        self.model = "llama-3.1-8b-instant"  # fast + good quality
 
-        self.client = genai.Client(api_key=api_key)
-        self.model = "gemini-2.5-flash"
+    def generate(self, prompt: str, temperature=0.4, max_tokens=1024):
+        logging.info("Sending request to Groq")
 
-    def generate(self, prompt: str) -> str:
-        logging.info("Sending request to Gemini")
-
-        response = self.client.models.generate_content(
+        response = self.client.chat.completions.create(
             model=self.model,
-            contents=prompt
+            messages=[
+                {"role": "system", "content": "You are a helpful assistant."},
+                {"role": "user", "content": prompt}
+            ],
+            temperature=temperature,
+            max_tokens=max_tokens,
         )
 
-        return response.text.strip()
+        return response.choices[0].message.content.strip()

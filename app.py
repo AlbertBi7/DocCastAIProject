@@ -11,6 +11,22 @@ st.set_page_config(
     menu_items={"About": "DocCast AI - Convert documents to podcasts"}
 )
 
+def reset_app():
+    keys_to_clear = [
+        "text",
+        "summary",
+        "script",
+        "messages",
+        "audio_path",
+        "preview_audio"
+    ]
+
+    for key in keys_to_clear:
+        if key in st.session_state:
+            del st.session_state[key]
+
+    st.rerun()
+
 # Custom CSS for better styling
 st.markdown("""
     <style>
@@ -83,7 +99,12 @@ with st.sidebar:
     st.subheader("📊 Processing Log")
     
     col1, col2 = st.columns(2)
+
     with col1:
+        if st.button("Reset", use_container_width=True):
+            reset_app()
+
+    with col2:
         if st.button("Clear Log", use_container_width=True):
             st.session_state.messages = []
             st.rerun()
@@ -94,6 +115,11 @@ with st.sidebar:
             st.caption(msg)
     else:
         st.info("No activity yet. Upload a PDF to get started!")
+
+
+
+
+
 
 # Main content area
 st.subheader("📁 Step 1: Upload & Extract", divider="blue")
