@@ -54,7 +54,7 @@ DocCastAI/
 │   ├── script_generator.py# Podcast script creation
 │   └── script_editor.py   # Script editing utilities
 ├── services/              # External service integrations
-│   └── llm_client.py      # Google Gemini API client
+│   └── llm_client.py      # Groq API client
 ├── tts/                   # Text-to-speech components
 │   └── engine.py          # Piper TTS integration
 └── outputs/               # Generated content storage
